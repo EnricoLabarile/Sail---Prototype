@@ -12,6 +12,13 @@
   public repo). Enrico reads and edits files there from the browser: if he says he changed something on GitHub, `git pull`
   first. The game is also served by GitHub Pages at https://enricolabarile.github.io/Sail---Prototype/ (from `master`,
   root; `.nojekyll` keeps it served as is), updated by each push. **Don't republish the claude.ai artifact** (it costs Enrico tokens): just commit and push; GitHub Pages is the way he plays it, unless he asks for the artifact.
+- **Android APK** (Enrico, Dec 2026): every push to `master` also builds an APK (`.github/workflows/android.yml`) and puts it
+  on the pre-release `android-latest` (https://github.com/EnricoLabarile/Sail---Prototype/releases/tag/android-latest,
+  `vento_e_vele_proto.apk`, app id `com.enricolabarile.ventoevele.prototype`, so it sits next to the Godot game). The app
+  (`android/`, plain Gradle + Java, no dependencies) is one full-screen, portrait, immersive WebView showing a copy of
+  `index.html` in its assets (`android/copy_game.py` adds `android/inject.js` after `<head>`: `navigator.vibrate` goes
+  through the app's `VVAndroid.vibrate` bridge, and `requestFullscreen` is hidden so no full-screen button shows).
+  Debug-signed, the key kept in the Actions cache (lost after 7 days unused → uninstall once).
 - **Tuning and Texts sit at the very top of `index.html`**, in their own `<script>` in `<head>` (right after
   `<title>`): first the Tuning block, then `CHANGES` / `BUILD`, then the Texts (and `fmt`). Their top-level `const`s are
   shared with the game script further down (which starts with `applyTexts`). **Keep them there**: new knobs and texts
