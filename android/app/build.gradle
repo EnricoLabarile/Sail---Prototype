@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// The workflow passes -PversionCode=<run number>; 1 when built by hand.
+def buildNumber = (project.findProperty('versionCode') ?: '1').toString().toInteger()
+
 android {
     namespace 'com.enricolabarile.ventoevele.prototype'
     compileSdk 35
@@ -12,8 +15,8 @@ android {
         minSdk 24
         targetSdk 35
         // Every build a higher number (the workflow passes the run number), so a new APK installs over the old one.
-        versionCode (project.findProperty('versionCode') ?: '1').toInteger()
-        versionName "proto-" + (project.findProperty('versionCode') ?: '1')
+        versionCode buildNumber
+        versionName "proto-${buildNumber}"
     }
 
     compileOptions {
